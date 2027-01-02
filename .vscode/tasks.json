@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "KaraXML: Player",
+      "dependsOn": ["KaraXML: Build player", "KaraXML: Serve"],
+      "problemMatcher": [],
+      "detail": "http://127.0.0.1:8000/packages/player/example.html",
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "KaraXML: Demo",
+      "dependsOn": ["KaraXML: Build demo", "KaraXML: Serve"],
+      "problemMatcher": [],
+      "detail": "http://127.0.0.1:8000/apps/demo/",
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "KaraXML: Build player",
+      "type": "shell",
+      "command": "npm run build --workspace packages/player",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "KaraXML: Build demo",
+      "type": "shell",
+      "command": "npm run build --workspace packages/core --workspace apps/demo",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "KaraXML: Build CLI",
+      "type": "shell",
+      "command": "npm run build --workspace packages/cli",
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "KaraXML: Serve",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "py", "args": ["-3", "-m", "http.server", "8000", "--bind", "127.0.0.1"] },
+      "args": ["-m", "http.server", "8000", "--bind", "127.0.0.1"],
+      "presentation": { "panel": "dedicated" },
+      "problemMatcher": [],
+      "hide": true
+    }
+  ]
+}

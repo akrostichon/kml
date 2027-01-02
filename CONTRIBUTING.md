@@ -1,6 +1,28 @@
 # Contributing
 
-Use Node.js 24 LTS with its bundled npm. From the repository root run `npm ci`, then `npm run check`. This typechecks, runs Node's built-in tests against TypeScript sources and the compiled CLI and builds browser ESM. After building, serve the repository locally (for example `python3 -m http.server 8000 --bind 127.0.0.1`) and open /apps/demo/. Follow the [click sync smoke test](apps/demo/README.md).
+For full verification use Node.js 24 LTS with its bundled npm. From the repository root run `npm ci`, then `npm run check`. This typechecks, runs Node's built-in tests against TypeScript sources and the compiled CLI and builds browser ESM.
+
+## Local previews
+
+Open the repository root. Player and Demo require Python 3 (the `py` launcher on Windows). Run `npm ci` on first setup or when
+dependencies change. Stop on any error. A failed build can leave old files
+in `dist`. Reserve the full check above for review and integration testing.
+
+In VS Code choose **Tasks: Run Task** and the **KaraXML** target below.
+Player and Demo build their prerequisites and serve the repository on
+loopback. Open the linked page in your preferred browser. Stop the server
+with Ctrl+C before switching targets. For rebuilds use the matching
+**Build** task and reload the page.
+
+| Target    | Build from a terminal                                           | Page                                                         |
+| --------- | --------------------------------------------------------------- | ------------------------------------------------------------ |
+| Player    | `npm run build --workspace packages/player`                     | [Player](http://127.0.0.1:8000/packages/player/example.html) |
+| Demo      | `npm run build --workspace packages/core --workspace apps/demo` | [Click demo](http://127.0.0.1:8000/apps/demo/)               |
+| Build CLI | `npm run build --workspace packages/cli`                        | Terminal only                                                |
+
+For terminal previews with Python 3, start the server after a successful
+build with `py -3 -m http.server 8000 --bind 127.0.0.1` in Windows PowerShell
+or `python3 -m http.server 8000 --bind 127.0.0.1` on Linux or macOS.
 
 ## Walk through a timing change
 

@@ -1,12 +1,6 @@
 # Local MP3 sync smoke test
 
-Use Node 24 and run these commands from the repository root.
-
-```sh
-npm ci
-npm run check
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+Start the [Demo target](../../CONTRIBUTING.md#local-previews).
 
 Open [the demo](http://127.0.0.1:8000/apps/demo/) in a foreground tab with wired audio. Only the two bundled fixtures are loaded as song data. The MP3 is buffered in full for seeking on servers without range support. The XML reader accepts a tiny prototype with explicit millisecond bounds. The [0.1 examples](../../spec/0.1/README.md) use the versioned grammar and cannot be loaded by this prototype.
 

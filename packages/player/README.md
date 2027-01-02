@@ -1,8 +1,6 @@
 # Local MP3 playback
 
-With Node 24, run `npm ci` and `npm run build --workspace packages/player`
-from the repository root. Serve the repository over HTTP. Keep the three
-sibling packages and their dist directories together for relative ESM imports.
+Keep the three sibling packages and their dist directories together for relative ESM imports.
 
 ```js
 import { parse } from '/packages/core/dist/browser.js';
@@ -104,13 +102,7 @@ lyrics. The loaded, unplayed song never shows the card.
 
 ### Visual check
 
-With Node 24, Python 3 and desktop Chrome, run from the root in PowerShell.
-
-```powershell
-npm ci
-npm run check
-py -3 -m http.server 8000 --bind 127.0.0.1
-```
+Start the [Player target](../../CONTRIBUTING.md#local-previews) and use desktop Chrome.
 
 1. Open http://127.0.0.1:8000/packages/player/example.html and select
    **Load opening sample**. Expect Ready, River Lights and Blue Sky in the status line and paused controls without a title card.
